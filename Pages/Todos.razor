@@ -1,0 +1,68 @@
+@page "/todos"
+
+<PageTitle>Todo List</PageTitle>
+
+<h1>Todo List</h1>
+
+<p>A comprehensive demo combining components, data binding, and event handling.</p>
+
+<div class="add-todo">
+    <input class="form-control"
+           placeholder="Enter new task..."
+           @bind="newTodoText"
+           @bind:event="oninput"
+           @onkeypress="HandleKeyPress" />
+    <button class="btn btn-primary" @onclick="AddTodo">Add</button>
+</div>
+
+<ul class="todo-list">
+    @foreach (var todo in todos)
+    {
+        <li class="@(todo.IsCompleted ? "completed" : "")">
+            <input type="checkbox" @bind="todo.IsCompleted" />
+            <span>@todo.Text</span>
+            <button class="btn btn-sm btn-danger" @onclick="() => DeleteTodo(todo)">Delete</button>
+        </li>
+    }
+</ul>
+
+<p>Remaining: <strong>@todos.Count(t => !t.IsCompleted)</strong> / @todos.Count</p>
+
+@code {
+    public class TodoItem
+    {
+        public string Text { get; set; } = "";
+        public bool IsCompleted { get; set; }
+    }
+
+    private List<TodoItem> todos = new List<TodoItem>
+    {
+        new TodoItem { Text = "Learn Blazor basics", IsCompleted = true },
+        new TodoItem { Text = "Create first component", IsCompleted = false },
+        new TodoItem { Text = "Understand data binding", IsCompleted = false }
+    };
+
+    private string newTodoText = "";
+
+    private void AddTodo()
+    {
+        if (!string.IsNullOrWhiteSpace(newTodoText))
+        {
+            todos.Add(new TodoItem { Text = newTodoText });
+            newTodoText = "";
+        }
+    }
+
+    private void HandleKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            AddTodo();
+        }
+    }
+
+    private void DeleteTodo(TodoItem todo)
+    {
+        todos.Remove(todo);
+    }
+}

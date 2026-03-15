@@ -1,0 +1,38 @@
+@page "/"
+
+<PageTitle>Blazor Demo</PageTitle>
+
+<h1>Blazor WebAssembly Demo</h1>
+
+<p>Welcome! This demo showcases:</p>
+
+<ul>
+    <li><strong>Components</strong> - Reusable UI components</li>
+    <li><strong>Pages</strong> - Multiple pages</li>
+    <li><strong>Routing</strong> - Client-side routing</li>
+    <li><strong>Data Binding</strong> - One-way and two-way binding</li>
+    <li><strong>Event Handling</strong> - Click events, input events</li>
+</ul>
+
+<h2>Quick Navigation</h2>
+
+<div class="demo-links">
+    <a href="counter" class="demo-link">
+        <h3>Counter Demo</h3>
+        <p>Event handling and component state</p>
+    </a>
+    <a href="databinding" class="demo-link">
+        <h3>Data Binding Demo</h3>
+        <p>One-way and two-way data binding</p>
+    </a>
+    <a href="todos" class="demo-link">
+        <h3>Todo List Demo</h3>
+        <p>Combined: components, binding, events</p>
+    </a>
+</div>
+
+<CounterComponent Title="Embedded Component" />
+
+@code {
+
+}

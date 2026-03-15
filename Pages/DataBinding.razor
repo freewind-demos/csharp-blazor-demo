@@ -1,0 +1,43 @@
+@page "/databinding"
+
+<PageTitle>Data Binding</PageTitle>
+
+<h1>Data Binding Demo</h1>
+
+<p>Shows one-way and two-way data binding in Blazor.</p>
+
+<h2>One-Way Binding</h2>
+<p>Use syntax: CurrentCount = @@currentCount</p>
+
+<p>Current time: <strong>@currentTime</strong></p>
+<button class="btn btn-primary" @onclick="UpdateTime">Update Time</button>
+
+<h2>Two-Way Binding</h2>
+<p>Use @@bind for two-way binding.</p>
+
+<div class="mb-3">
+    <label>Enter your name:</label>
+    <input class="form-control" @bind="userName" />
+</div>
+
+<p>Hello, <strong>@userName</strong>!</p>
+
+<h2>Real-Time Two-Way Binding</h2>
+<div class="mb-3">
+    <label>Enter your age:</label>
+    <input class="form-control" type="number" @bind="userAge" @bind:event="oninput" />
+</div>
+
+<p>Age: <strong>@userAge</strong></p>
+<p><em>Using @@bind:event="oninput" for real-time updates</em></p>
+
+@code {
+    private string currentTime = DateTime.Now.ToString("HH:mm:ss");
+    private string userName = "";
+    private int userAge = 0;
+
+    private void UpdateTime()
+    {
+        currentTime = DateTime.Now.ToString("HH:mm:ss");
+    }
+}

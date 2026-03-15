@@ -1,0 +1,34 @@
+<div class="counter-component">
+    <h3>@Title</h3>
+    <p>计数：<strong>@Count</strong></p>
+    <button class="btn btn-success" @onclick="Increment">+1</button>
+    <button class="btn btn-warning" @onclick="Decrement">-1</button>
+</div>
+
+@code {
+    // 组件参数 - 外部可以传入的 Title
+    [Parameter]
+    public string Title { get; set; } = "计数器";
+
+    // 组件参数 - 外部可以传入的初始计数
+    [Parameter]
+    public int Count { get; set; }
+
+    // 事件回调 - 当计数改变时通知父组件
+    [Parameter]
+    public EventCallback<int> CountChanged { get; set; }
+
+    // 增加计数
+    private void Increment()
+    {
+        Count++;
+        CountChanged.InvokeAsync(Count);
+    }
+
+    // 减少计数
+    private void Decrement()
+    {
+        Count--;
+        CountChanged.InvokeAsync(Count);
+    }
+}
